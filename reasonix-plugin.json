@@ -1,6 +1,6 @@
 {
   "name": "r-trace",
-  "version": "v0.1.0(20260804.1024)",
+  "version": "v0.1.0(20260804.1025)",
   "description": "Persistent memory for Reasonix — session-level capture, keyword + AI search, Web UI",
   "homepage": "https://github.com/kira4094/cc-trace",
   "repository": "https://github.com/kira4094/cc-trace",
