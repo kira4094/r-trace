@@ -1,0 +1,69 @@
+{
+  "name": "r-trace",
+  "version": "v0.1.0(20260804.0930)",
+  "description": "Persistent memory for Reasonix — session-level capture, keyword + AI search, Web UI",
+  "homepage": "https://github.com/kira4094/cc-trace",
+  "repository": "https://github.com/kira4094/cc-trace",
+  "skills": ["skills"],
+  "hooks": {
+    "SessionStart": [
+      {
+        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/server-launcher.cjs\"",
+        "shellCommand": true,
+        "timeout": 5000,
+        "description": "cc-trace HTTP server start"
+      },
+      {
+        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/inject.cjs\"",
+        "shellCommand": true,
+        "async": true,
+        "timeout": 10000,
+        "description": "cc-trace memory snapshot injection (stdout context)"
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/capture.cjs\"",
+        "shellCommand": true,
+        "payloadFormat": "claude",
+        "timeout": 10000,
+        "description": "cc-trace user prompt capture"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "match": "*",
+        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/capture.cjs\"",
+        "shellCommand": true,
+        "payloadFormat": "claude",
+        "timeout": 10000,
+        "description": "cc-trace tool use capture"
+      }
+    ],
+    "Stop": [
+      {
+        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/capture.cjs\"",
+        "shellCommand": true,
+        "payloadFormat": "claude",
+        "timeout": 10000,
+        "description": "cc-trace assistant text capture"
+      },
+      {
+        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/summarize.cjs\"",
+        "shellCommand": true,
+        "payloadFormat": "claude",
+        "timeout": 120000,
+        "description": "cc-trace session summarization"
+      }
+    ],
+    "SessionEnd": [
+      {
+        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/analyze.cjs\"",
+        "shellCommand": true,
+        "async": true,
+        "timeout": 180000,
+        "description": "cc-trace skill pattern analysis"
+      }
+    ]
+  }
+}
