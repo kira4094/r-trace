@@ -10,61 +10,75 @@
   "hooks": {
     "SessionStart": [
       {
-        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/server-launcher.cjs\"",
+        "command": "node scripts/server-launcher.cjs",
         "shellCommand": true,
         "timeout": 5000,
-        "description": "cc-trace HTTP server start"
+        "description": "cc-trace HTTP server start",
+        "shell": "bash",
+        "cwd": "${CLAUDE_PLUGIN_ROOT}"
       },
       {
-        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/inject.cjs\"",
+        "command": "node scripts/inject.cjs",
         "shellCommand": true,
         "async": true,
         "timeout": 10000,
-        "description": "cc-trace memory snapshot injection (stdout context)"
+        "description": "cc-trace memory snapshot injection (stdout context)",
+        "shell": "bash",
+        "cwd": "${CLAUDE_PLUGIN_ROOT}"
       }
     ],
     "UserPromptSubmit": [
       {
-        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/capture.cjs\"",
+        "command": "node scripts/capture.cjs",
         "shellCommand": true,
         "payloadFormat": "claude",
         "timeout": 10000,
-        "description": "cc-trace user prompt capture"
+        "description": "cc-trace user prompt capture",
+        "shell": "bash",
+        "cwd": "${CLAUDE_PLUGIN_ROOT}"
       }
     ],
     "PostToolUse": [
       {
         "match": "*",
-        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/capture.cjs\"",
+        "command": "node scripts/capture.cjs",
         "shellCommand": true,
         "payloadFormat": "claude",
         "timeout": 10000,
-        "description": "cc-trace tool use capture"
+        "description": "cc-trace tool use capture",
+        "shell": "bash",
+        "cwd": "${CLAUDE_PLUGIN_ROOT}"
       }
     ],
     "Stop": [
       {
-        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/capture.cjs\"",
+        "command": "node scripts/capture.cjs",
         "shellCommand": true,
         "payloadFormat": "claude",
         "timeout": 10000,
-        "description": "cc-trace assistant text capture"
+        "description": "cc-trace assistant text capture",
+        "shell": "bash",
+        "cwd": "${CLAUDE_PLUGIN_ROOT}"
       },
       {
-        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/summarize.cjs\"",
+        "command": "node scripts/summarize.cjs",
         "shellCommand": true,
         "payloadFormat": "claude",
         "timeout": 120000,
-        "description": "cc-trace session summarization"
+        "description": "cc-trace session summarization",
+        "shell": "bash",
+        "cwd": "${CLAUDE_PLUGIN_ROOT}"
       }
     ],
     "SessionEnd": [
       {
-        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/analyze.cjs\"",
+        "command": "node scripts/analyze.cjs",
         "shellCommand": true,
         "async": true,
         "timeout": 180000,
-        "description": "cc-trace skill pattern analysis"
+        "description": "cc-trace skill pattern analysis",
+        "shell": "bash",
+        "cwd": "${CLAUDE_PLUGIN_ROOT}"
       }
     ]
   }
