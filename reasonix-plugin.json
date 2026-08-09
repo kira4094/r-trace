@@ -1,4 +1,5 @@
 {
+  "apiVersion": "reasonix.io/plugin/v2",
   "name": "r-trace",
   "version": "v0.1.1(20260805.2320)",
   "description": "Persistent memory for Reasonix — session-level capture, keyword + AI search, Web UI",
