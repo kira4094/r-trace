@@ -1,7 +1,7 @@
 {
   "apiVersion": "reasonix.io/plugin/v2",
   "name": "r-trace",
-  "version": "v0.1.1(20260805.2320)",
+  "version": "v0.1.2(20260810.0758)",
   "description": "Persistent memory for Reasonix — session-level capture, keyword + AI search, Web UI",
   "homepage": "https://github.com/kira4094/cc-trace",
   "repository": "https://github.com/kira4094/cc-trace",
